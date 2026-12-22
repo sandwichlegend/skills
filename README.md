@@ -5,11 +5,14 @@ A personal fork of [mattpocock/skills](https://github.com/mattpocock/skills), tr
 ## What's different from upstream
 
 - **Curated set.** Only the `engineering` and `productivity` buckets ship from upstream, plus fork-only `gtm` and `ci` buckets. Upstream's `in-progress`, `misc`, and `deprecated` buckets are left out. `resolving-merge-conflicts` stays even though upstream dropped it.
-- **No tagging.** The issue-tracker label setup (`triage-labels.md`) is removed, and `/setup-matt-pocock-skills` no longer asks about labels. Exceptional work is marked by title prefix (`Research:`, `Decision:`, `Prototype:`) instead.
 - **Linear tracker.** A Linear issue-tracker template is included. Specs land as Linear **project milestones**, not issues; `/to-tickets` attaches tickets to the milestone.
 - **Publishing cruft removed.** No changesets, release workflow, docs site, or npm package. `.claude-plugin/marketplace.json` declares one plugin per bucket so the installer groups skills by category.
 
 The rules behind these changes, and how to sync with upstream, are in [AGENTS.md](./AGENTS.md).
+
+## Variants
+
+This repo uses issue-tracker labels, as upstream does. [skills-no-tags](https://github.com/sandwichlegend/skills-no-tags) is the same set without them. Install one or the other in a project, not both: the skill names are identical.
 
 ## Install into a project
 
@@ -26,6 +29,16 @@ npx skills@latest add sandwichlegend/skills --skill '*' --agent claude-code -y
 ```
 
 Then run `/setup-matt-pocock-skills` once per repo to wire up the issue tracker and docs location.
+
+## Global agent instructions
+
+[`global/AGENTS.md`](./global/AGENTS.md) holds my instructions for every project. On a new machine, clone this repo and run:
+
+```bash
+./global/link.sh
+```
+
+It symlinks the file into Codex, Claude Code, OpenCode and Gemini, whichever are installed. Edits made through any of them land here, ready to commit.
 
 ## Skills
 
