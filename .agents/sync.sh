@@ -7,6 +7,8 @@ cd "$(git rev-parse --show-toplevel)"
 [ -z "$(git status --porcelain)" ] || { echo "Commit or stash your changes first." >&2; exit 1; }
 git remote get-url upstream >/dev/null 2>&1 ||
   git remote add upstream https://github.com/mattpocock/skills.git
+# With an upstream remote, gh would otherwise target Matt's repo for PRs and issues.
+gh repo set-default sandwichlegend/skills
 git fetch --no-tags upstream
 
 if git merge-base --is-ancestor upstream/main HEAD; then
