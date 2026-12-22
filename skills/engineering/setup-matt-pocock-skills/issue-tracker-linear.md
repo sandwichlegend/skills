@@ -1,6 +1,6 @@
 # Issue tracker: Linear
 
-Issues and specs for this repo live in Linear. Use the Linear MCP tools for all operations: `save_issue`, `get_issue`, `list_issues`, `save_comment`, `list_comments`, `save_milestone`, `get_milestone`, `list_milestones`, and `get_project`.
+Issues and specs for this repo live in Linear. Use the Linear MCP tools for all operations: `save_issue`, `get_issue`, `list_issues`, `save_comment`, `list_comments`, `save_milestone`, `get_milestone`, `list_milestones`, and `get_project`. Some connector versions name these differently (`CreateIssue`, `UpdateIssue`, `CreateProjectMilestone`); use the equivalent the session offers.
 
 - **Team**: `<team name or key>` _(fill in)_
 - **Project**: `<project name or slug>` _(fill in; the Linear project that holds this repo's work)_
@@ -32,7 +32,7 @@ For a spec, create a project milestone (see above). For anything else, create an
 
 ## When a skill says "fetch the relevant ticket"
 
-Run `get_issue` with the identifier. If the reference is a spec, run `get_milestone` (or `list_milestones` on the project and pick by name) and read the tickets attached to it with `list_issues`.
+Run `get_issue` with the identifier. If the reference is a spec, run `get_milestone` (or `list_milestones` on the project and pick by name) and read the tickets attached to it with `list_issues`. A ticket's spec is the milestone it is attached to.
 
 ## Wayfinding operations
 
@@ -43,4 +43,4 @@ Used by `/wayfinder`. The **map** is a single issue with **child** issues as tic
 - **Blocking**: `save_issue` with `blockedBy`, Linear's native relation and the canonical, UI-visible representation. A ticket is unblocked when every blocker is in a completed state.
 - **Frontier query**: `list_issues` scoped to the map's children, drop any with an open blocker or an assignee; first in map order wins.
 - **Claim**: `save_issue` with `assignee: "me"`, the session's first write.
-- **Resolve**: `save_comment` with the answer, then `save_issue` moving the state to `Done`, then append a context pointer (gist + link) to the map's Decisions-so-far.
+- **Resolve**: `save_comment` with the answer, then `save_issue` moving the state to `Done`, then add a context pointer (gist + link) under the map's `## Decisions so far` heading.
