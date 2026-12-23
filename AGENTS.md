@@ -4,7 +4,7 @@ A personal fork of [mattpocock/skills](https://github.com/mattpocock/skills) (gi
 
 ## Layout
 
-Four buckets ship: `skills/engineering/` (code work), `skills/productivity/` (non-code workflow), `skills/gtm/` (go-to-market) and `skills/ci/` (pull-request automation). `gtm` and `ci` are fork-only, with no upstream counterpart. Upstream's other buckets, `docs/`, changesets, release workflow and package manifests stay out.
+Two buckets ship: `skills/engineering/` (code work) and `skills/productivity/` (non-code workflow), minus the skills in the `cut` list in [`.agents/sync.sh`](https://github.com/sandwichlegend/skills/blob/main/.agents/sync.sh). Upstream's other buckets, `docs/`, changesets, release workflow and package manifests stay out.
 
 `global/AGENTS.md` is the user's personal instructions for every project, symlinked into each agent's config by `global/link.sh`. It is not about this repo.
 
@@ -14,6 +14,8 @@ Adding, moving or removing a skill touches four registrations:
 - The bucket `README.md`, under **User-invoked** (`disable-model-invocation: true`) or **Model-invoked**.
 - The top-level `README.md` skill list.
 - A `.claude/skills/<name>` symlink into the bucket.
+
+When removing a skill upstream still ships, also add it to `cut`, so the next sync leaves it out.
 
 Done when `claude plugin validate .` passes and `npx skills@latest add . --list` shows every skill under its bucket's group.
 

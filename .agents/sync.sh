@@ -1,8 +1,20 @@
 #!/usr/bin/env bash
-# Merge mattpocock/skills, keeping only the two buckets this fork ships.
+# Merge mattpocock/skills, keeping only the skills this fork ships.
 # Stops before committing. See upstream-sync.md for what to check.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
+
+# Upstream skills this fork leaves out.
+cut=(
+  skills/engineering/ask-matt
+  skills/engineering/implement
+  skills/engineering/implement-spec
+  skills/engineering/wizard
+  skills/productivity/handoff
+  skills/productivity/teach
+  skills/productivity/to-questionnaire
+  skills/productivity/wait-what
+)
 
 [ -z "$(git status --porcelain)" ] || { echo "Commit or stash your changes first." >&2; exit 1; }
 git remote get-url upstream >/dev/null 2>&1 ||
@@ -18,7 +30,8 @@ fi
 
 base=$(git merge-base HEAD upstream/main)
 echo "Upstream changes to shipped skills since $(git rev-parse --short "$base"):"
-git --no-pager log --no-merges --format='  %h %s' "$base..upstream/main" -- skills/engineering skills/productivity
+git --no-pager log --no-merges --format='  %h %s' "$base..upstream/main" -- \
+  skills/engineering skills/productivity "${cut[@]/#/:!}"
 
 git merge --no-ff --no-commit upstream/main >/dev/null || true
 git rev-parse -q --verify MERGE_HEAD >/dev/null || { echo "The merge did not start." >&2; exit 1; }
@@ -26,6 +39,7 @@ git rev-parse -q --verify MERGE_HEAD >/dev/null || { echo "The merge did not sta
 not_upstreams=(. ':!skills/engineering' ':!skills/productivity')
 git rm -rfq -- "${not_upstreams[@]}"
 git checkout -q HEAD -- "${not_upstreams[@]}"
+git rm -rfq --ignore-unmatch -- "${cut[@]}"
 
 echo
 echo "Conflicts to resolve:"
