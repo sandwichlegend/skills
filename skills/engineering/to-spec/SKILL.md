@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-The issue tracker configuration should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
 
 ## Process
 
@@ -16,7 +16,7 @@ The issue tracker configuration should have been provided to you. If not, tell t
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below, then publish it to the project issue tracker as the tracker config directs. On Linear a spec lands as a **project milestone**, never as an issue of its own: the milestone name is the feature, the description is the spec body, and `/to-tickets` attaches its tickets to that milestone. On other trackers it is an issue. Do not create or apply labels.
+3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage. On Linear a spec lands as a **project milestone**, never as an issue of its own: the milestone name is the feature, the description is the spec body, and `/to-tickets` attaches its tickets to that milestone. Milestones take no labels, so skip the label there.
 
 <spec-template>
 

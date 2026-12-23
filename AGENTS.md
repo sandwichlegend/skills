@@ -4,7 +4,9 @@ A personal fork of [mattpocock/skills](https://github.com/mattpocock/skills) (gi
 
 ## Layout
 
-Four buckets ship: `skills/engineering/` (code work), `skills/productivity/` (non-code workflow), `skills/gtm/` (go-to-market) and `skills/ci/` (pull-request automation). `gtm` and `ci` are fork-only, with no upstream counterpart. Upstream's other buckets, `docs/`, changesets, release workflow and package manifests stay out.
+Two buckets ship: `skills/engineering/` (code work) and `skills/productivity/` (non-code workflow), minus the skills in the `cut` list in [`.agents/sync.sh`](https://github.com/sandwichlegend/skills/blob/main/.agents/sync.sh). Upstream's other buckets, `docs/`, changesets, release workflow and package manifests stay out.
+
+`global/AGENTS.md` is the user's personal instructions for every project, symlinked into each agent's config by `global/link.sh`. It is not about this repo.
 
 Adding, moving or removing a skill touches four registrations:
 
@@ -13,11 +15,13 @@ Adding, moving or removing a skill touches four registrations:
 - The top-level `README.md` skill list.
 - A `.claude/skills/<name>` symlink into the bucket.
 
+When removing a skill upstream still ships, also add it to `cut`, so the next sync leaves it out.
+
 Done when `claude plugin validate .` passes and `npx skills@latest add . --list` shows every skill under its bucket's group.
 
-## Titles, never labels
+## Labels
 
-Tracker state lives in native fields: status, blocking relations, parent, assignee. Ordinary implementation work gets a plain title; exceptional work gets an exact prefix: `Research:`, `Decision:` or `Prototype:`. Hard guardrail: skills never create, apply, remove or depend on labels, bracketed tags or readiness markers.
+Labels follow upstream: the triage roles in `triage-labels.md` and the `wayfinder:` types. The label-free variant is [skills-no-tags](https://github.com/sandwichlegend/skills-no-tags), which merges from this repo; keep label removal there.
 
 ## Specs are Linear milestones
 
