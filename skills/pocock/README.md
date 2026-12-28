@@ -1,6 +1,6 @@
-# Engineering
+# Pocock
 
-Skills I use daily for code work.
+Matt Pocock's `engineering` skills, which I use daily for code work.
 
 ## User-invoked
 

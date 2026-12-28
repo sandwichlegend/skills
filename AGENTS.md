@@ -4,7 +4,13 @@ A personal fork of [mattpocock/skills](https://github.com/mattpocock/skills) (gi
 
 ## Layout
 
-Two buckets ship: `skills/engineering/` (code work) and `skills/productivity/` (non-code workflow), minus the skills in the `cut` list in [`.agents/sync.sh`](https://github.com/sandwichlegend/skills/blob/main/.agents/sync.sh). Upstream's other buckets, `docs/`, changesets, release workflow and package manifests stay out.
+Three buckets ship:
+
+- `skills/pocock/`: code work. This is upstream's `skills/engineering/`, renamed.
+- `skills/productivity/`: non-code workflow. Upstream's, plus `bro` and `unslop` from [p3stack](https://github.com/sandwichlegend/p3stack).
+- `skills/tstack/`: copied unchanged from [t3dotgg/tstack](https://github.com/t3dotgg/tstack); its README records the commit. Keep local edits out of it, since updates replace the folder.
+
+Upstream skills left out are in the `cut` list in [`.agents/sync.sh`](https://github.com/sandwichlegend/skills/blob/main/.agents/sync.sh). Upstream's other buckets, `docs/`, changesets, release workflow and package manifests stay out.
 
 `global/AGENTS.md` is the user's personal instructions for every project, symlinked into each agent's config by `global/link.sh`. It is not about this repo.
 
@@ -25,8 +31,8 @@ Labels follow upstream: the triage roles in `triage-labels.md` and the `wayfinde
 
 ## Specs are Linear milestones
 
-On Linear a spec is a project **milestone** and its tickets are issues attached to it; on other trackers a spec is an issue. Every skill step that publishes, reads or closes a spec handles the milestone case. The Linear mechanics live in `skills/engineering/setup-matt-pocock-skills/issue-tracker-linear.md`.
+On Linear a spec is a project **milestone** and its tickets are issues attached to it; on other trackers a spec is an issue. Every skill step that publishes, reads or closes a spec handles the milestone case. The Linear mechanics live in `skills/pocock/setup-matt-pocock-skills/issue-tracker-linear.md`.
 
 ## Upstream sync
 
-When pulling `mattpocock/skills` changes into this fork, follow [.agents/upstream-sync.md](.agents/upstream-sync.md).
+When pulling `mattpocock/skills` or `t3dotgg/tstack` changes into this fork, follow [.agents/upstream-sync.md](.agents/upstream-sync.md).
