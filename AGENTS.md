@@ -8,7 +8,7 @@ Three buckets ship:
 
 - `skills/pocock/`: code work. This is upstream's `skills/engineering/`, renamed.
 - `skills/productivity/`: non-code workflow. Upstream's, plus `bro` and `unslop` from [p3stack](https://github.com/sandwichlegend/p3stack).
-- `skills/tstack/`: copied unchanged from [t3dotgg/tstack](https://github.com/t3dotgg/tstack); its README records the commit. Update it by copying the folder again.
+- `skills/tstack/`: copied unchanged from [t3dotgg/tstack](https://github.com/t3dotgg/tstack); its README records the commit. Keep local edits out of it, since updates replace the folder.
 
 Upstream skills left out are in the `cut` list in [`.agents/sync.sh`](https://github.com/sandwichlegend/skills/blob/main/.agents/sync.sh). Upstream's other buckets, `docs/`, changesets, release workflow and package manifests stay out.
 
@@ -35,4 +35,4 @@ On Linear a spec is a project **milestone** and its tickets are issues attached 
 
 ## Upstream sync
 
-When pulling `mattpocock/skills` changes into this fork, follow [.agents/upstream-sync.md](.agents/upstream-sync.md).
+When pulling `mattpocock/skills` or `t3dotgg/tstack` changes into this fork, follow [.agents/upstream-sync.md](.agents/upstream-sync.md).
