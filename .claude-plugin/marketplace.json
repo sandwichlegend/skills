@@ -4,44 +4,65 @@
     "name": "Liam",
     "url": "https://github.com/sandwichlegend"
   },
-  "description": "A personal curated fork of Matt Pocock's skills for real engineering.",
+  "description": "A personal curated set of skills, built on a fork of Matt Pocock's.",
   "plugins": [
     {
-      "name": "engineering",
+      "name": "pocock",
       "source": "./",
       "strict": false,
-      "description": "Daily code work: grilling, spec and ticket flows, TDD, code review, domain modelling.",
-      "category": "engineering",
+      "description": "Matt Pocock's code work skills: grilling, spec and ticket flows, TDD, code review, domain modelling.",
+      "category": "pocock",
       "skills": [
-        "./skills/engineering/code-review",
-        "./skills/engineering/codebase-design",
-        "./skills/engineering/diagnosing-bugs",
-        "./skills/engineering/domain-modeling",
-        "./skills/engineering/grill-with-docs",
-        "./skills/engineering/improve-codebase-architecture",
-        "./skills/engineering/pr",
-        "./skills/engineering/prototype",
-        "./skills/engineering/research",
-        "./skills/engineering/resolving-merge-conflicts",
-        "./skills/engineering/retro",
-        "./skills/engineering/setup-matt-pocock-skills",
-        "./skills/engineering/tdd",
-        "./skills/engineering/to-spec",
-        "./skills/engineering/to-tickets",
-        "./skills/engineering/triage",
-        "./skills/engineering/wayfinder"
+        "./skills/pocock/code-review",
+        "./skills/pocock/codebase-design",
+        "./skills/pocock/diagnosing-bugs",
+        "./skills/pocock/domain-modeling",
+        "./skills/pocock/grill-with-docs",
+        "./skills/pocock/improve-codebase-architecture",
+        "./skills/pocock/pr",
+        "./skills/pocock/prototype",
+        "./skills/pocock/research",
+        "./skills/pocock/resolving-merge-conflicts",
+        "./skills/pocock/retro",
+        "./skills/pocock/setup-matt-pocock-skills",
+        "./skills/pocock/tdd",
+        "./skills/pocock/to-spec",
+        "./skills/pocock/to-tickets",
+        "./skills/pocock/triage",
+        "./skills/pocock/wayfinder"
       ]
     },
     {
       "name": "productivity",
       "source": "./",
       "strict": false,
-      "description": "Daily non-code workflow tools: grilling, writing for agents.",
+      "description": "Daily non-code workflow tools: grilling, writing for agents, plain-language rewrites.",
       "category": "productivity",
       "skills": [
+        "./skills/productivity/bro",
         "./skills/productivity/grill-me",
         "./skills/productivity/grilling",
+        "./skills/productivity/unslop",
         "./skills/productivity/writing-for-agents"
+      ]
+    },
+    {
+      "name": "tstack",
+      "source": "./",
+      "strict": false,
+      "description": "Theo Browne's PR workflow skills: file, babysit, review, modernize and merge.",
+      "category": "tstack",
+      "skills": [
+        "./skills/tstack/babysit-pr",
+        "./skills/tstack/catch-up",
+        "./skills/tstack/council",
+        "./skills/tstack/file-pr",
+        "./skills/tstack/full-send",
+        "./skills/tstack/full-stop",
+        "./skills/tstack/leaving-pr-comments",
+        "./skills/tstack/modernize",
+        "./skills/tstack/sol-loop",
+        "./skills/tstack/takeover"
       ]
     }
   ]

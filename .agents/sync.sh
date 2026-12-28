@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
-# Upstream skills this fork leaves out.
+# Upstream skills this fork leaves out, by upstream's path.
 cut=(
   skills/engineering/ask-matt
   skills/engineering/implement
@@ -33,10 +33,11 @@ echo "Upstream changes to shipped skills since $(git rev-parse --short "$base"):
 git --no-pager log --no-merges --format='  %h %s' "$base..upstream/main" -- \
   skills/engineering skills/productivity "${cut[@]/#/:!}"
 
-git merge --no-ff --no-commit upstream/main >/dev/null || true
+# Git follows the engineering -> pocock rename for skills that exist here.
+git -c merge.directoryRenames=false merge -X find-renames=40% --no-ff --no-commit upstream/main >/dev/null || true
 git rev-parse -q --verify MERGE_HEAD >/dev/null || { echo "The merge did not start." >&2; exit 1; }
-# Upstream owns only these two buckets. Everything else stays as this fork has it.
-not_upstreams=(. ':!skills/engineering' ':!skills/productivity')
+# Upstream owns only these buckets. Everything else stays as this fork has it.
+not_upstreams=(. ':!skills/engineering' ':!skills/pocock' ':!skills/productivity')
 git rm -rfq -- "${not_upstreams[@]}"
 git checkout -q HEAD -- "${not_upstreams[@]}"
 git rm -rfq --ignore-unmatch -- "${cut[@]}"
@@ -44,3 +45,5 @@ git rm -rfq --ignore-unmatch -- "${cut[@]}"
 echo
 echo "Conflicts to resolve:"
 git --no-pager diff --name-only --diff-filter=U | sed 's/^/  /'
+# New upstream skills arrive under their upstream path.
+git ls-files skills/engineering | sort -u | sed 's/^/  move to skills\/pocock: /'

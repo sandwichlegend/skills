@@ -2,8 +2,8 @@
 
 Pull `mattpocock/skills` changes into this fork while keeping its **deviations** (see [AGENTS.md](../AGENTS.md)).
 
-1. On a new branch, run `.agents/sync.sh`. It lists the upstream commits, merges them, drops everything upstream ships outside `engineering/` and `productivity/` plus the skills in its `cut` list, and prints the conflicts.
-2. Resolve the conflicts. When an upstream rewording collides with a deviation, keep the deviation and apply the rewording around it.
+1. On a new branch, run `.agents/sync.sh`. It lists the upstream commits, merges them, applies upstream's `engineering/` edits to `pocock/`, drops everything upstream ships outside `engineering/` and `productivity/` plus the skills in its `cut` list, and prints the conflicts.
+2. Resolve the conflicts. Move new skills it leaves under `skills/engineering/` to `skills/pocock/`. When an upstream rewording collides with a deviation, keep the deviation and apply the rewording around it.
 3. Read `git diff --cached HEAD` in full, since text can merge cleanly and still break a deviation. Check that:
    - Every step that publishes, reads or closes a spec handles the Linear milestone case, and `issue-tracker-linear.md` has any operation the GitHub template gained.
    - Skills upstream deletes but this fork still ships (`resolving-merge-conflicts`) survive.
